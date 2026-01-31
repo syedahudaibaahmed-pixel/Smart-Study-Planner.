@@ -1,0 +1,51 @@
+# SMART STUDY PLANNER PROJECT
+
+print("====== SMART STUDY PLANNER ======\n")
+
+# Student Information
+student_name = input("Enter student name: ")
+student_class = input("Enter class / semester: ")
+institute = input("Enter institute name: ")
+
+print("\n--- Academic Information ---")
+
+subjects = []
+weights = {}
+
+n = int(input("Enter number of subjects: "))
+
+for i in range(n):
+    sub = input(f"Enter subject {i+1} name: ")
+    subjects.append(sub)
+
+daily_hours = float(input("\nEnter total study hours per day: "))
+days_left = int(input("Enter days left for exams: "))
+
+print("\nRate each subject:")
+print("1 = Weak | 2 = Average | 3 = Strong")
+
+total_weight = 0
+
+for sub in subjects:
+    level = int(input(f"{sub} strength level: "))
+    weights[sub] = level
+    total_weight += level
+
+print("\n===================================")
+print("         STUDY PLAN SUMMARY        ")
+print("===================================")
+
+print(f"Student Name : {student_name}")
+print(f"Class        : {student_class}")
+print(f"Institute    : {institute}")
+print(f"Days Left    : {days_left}")
+print(f"Daily Hours  : {daily_hours}\n")
+
+print("----- DAILY STUDY TIMETABLE -----")
+
+for sub in subjects:
+    allocated_time = (weights[sub] / total_weight) * daily_hours
+    print(f"{sub} : {allocated_time:.2f} hours per day")
+
+print("\nTip: Focus more on weak subjects and revise daily.")
+print("Best of luck for your exams!")
